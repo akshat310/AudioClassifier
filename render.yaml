@@ -1,1 +1,9 @@
-pip install -r requirements.txt && apt-get update && apt-get install -y ffmpeg libsndfile1
+services:
+  - type: web
+    name: audio-gender-app
+    env: python
+    buildCommand: |
+      pip install -r requirements.txt
+      apt-get update
+      apt-get install -y ffmpeg libsndfile1
+    startCommand: gunicorn app:app
